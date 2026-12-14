@@ -1,0 +1,180 @@
+.page {
+  width: 100%;
+  min-width: 0;
+  padding-top: 72px;
+  padding-inline: 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 300px;
+  margin-inline: auto;
+  padding: 16px 20px 28px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-inline: auto;
+  border-radius: 14px;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.name {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.meta {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-muted);
+}
+
+.info {
+  margin-top: 14px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.value {
+  order: 1;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.label {
+  order: 2;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-muted);
+}
+
+.field:not(:last-child)::after {
+  content: "";
+  order: 3;
+  display: block;
+  height: 1px;
+  margin-top: 6px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-line) 0 8px,
+    transparent 8px 16px
+  );
+}
+
+.edit {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 14px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.edit:hover {
+  background-color: var(--color-accent-tint);
+  color: var(--color-primary-hover);
+  box-shadow: var(--shadow-card);
+}
+
+.edit svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding-top: 0;
+    padding-inline: 0;
+  }
+  .card {
+    max-width: 540px;
+    min-height: 600px;
+    padding: 40px 32px;
+  }
+  .avatar {
+    width: 104px;
+    height: 104px;
+    border-radius: 18px;
+    font-size: 32px;
+    line-height: 40px;
+  }
+  .name {
+    margin-top: 24px;
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .meta {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .info {
+    max-width: 320px;
+    margin-top: 24px;
+    margin-inline: auto;
+    gap: 16px;
+  }
+  .value {
+    order: 2;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .label {
+    order: 1;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .field:not(:last-child)::after {
+    margin-top: 8px;
+  }
+  .edit {
+    max-width: 320px;
+    margin-top: 24px;
+    margin-inline: auto;
+    padding: 9px 18px;
+  }
+}

@@ -1,0 +1,45 @@
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.mark {
+  color: var(--color-primary);
+}
+
+.textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 11px 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-field);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-family: inherit;
+  resize: vertical;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.textarea::placeholder {
+  color: var(--color-muted);
+}
+
+.textarea:hover {
+  border-color: var(--color-primary-hover);
+}
+
+.textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-accent-tint);
+}
+
+.textarea:focus-visible {
+  outline: none;
+}

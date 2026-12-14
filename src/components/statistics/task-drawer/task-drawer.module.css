@@ -1,0 +1,158 @@
+.toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 250ms;
+}
+
+.toggle:checked + .drawer {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-dark) 40%, transparent);
+  opacity: 0;
+  transition: opacity 250ms ease;
+  cursor: pointer;
+}
+
+.toggle:checked + .drawer .scrim {
+  opacity: 1;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 24px 20px;
+  background-color: var(--color-bg);
+  box-shadow: var(--shadow-hover);
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 250ms ease;
+}
+
+.toggle:checked + .drawer .panel {
+  transform: none;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.status {
+  font-weight: 600;
+}
+
+.overdue {
+  color: var(--color-error);
+}
+
+.today {
+  color: var(--color-warning);
+}
+
+.upcoming {
+  color: var(--color-success);
+}
+
+.done {
+  color: var(--color-success-text);
+}
+.close {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.close:hover {
+  background-color: var(--color-raised);
+}
+
+.close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.facts {
+  margin-top: 8px;
+}
+
+.facts li {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--color-line);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-ink);
+}
+
+.description {
+  margin-top: 16px;
+  color: var(--color-ink);
+}
+
+.actions {
+  margin-top: 48px;
+  display: grid;
+  gap: 12px;
+}
+
+.actionFull {
+  width: 100%;
+}
+
+.actionRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.editTrigger {
+  composes: button warning md from "../../ui/button/button.module.css";
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 24px;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+@media (min-width: 640px) {
+  .panel {
+    width: min(520px, 100%);
+    padding: 32px 40px;
+    background-color: var(--color-surface);
+  }
+
+  .close,
+  .footer {
+    display: none;
+  }
+}

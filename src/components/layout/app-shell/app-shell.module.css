@@ -1,0 +1,250 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow: clip;
+  background-color: var(--color-bg);
+}
+
+.sidebar {
+  display: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px;
+}
+
+.wordmark {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-ink);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 16px;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.menu {
+  position: relative;
+}
+
+.burger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 150ms ease;
+}
+
+.burger:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.burger::-webkit-details-marker {
+  display: none;
+}
+
+.burger svg {
+  width: 20px;
+  height: 20px;
+}
+
+.menuPanel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  width: min(320px, calc(100vw - 32px));
+  padding: 8px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hover);
+}
+
+.headerBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.headerActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.bell:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.bell svg {
+  width: 20px;
+  height: 20px;
+}
+
+.bellDot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-error);
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  transition: background-color 150ms ease;
+}
+
+.avatar:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: 1080px;
+  /* Колонка контента центрируется в рабочей области справа от сайдбара.
+     Без этого на широких экранах она прижимается к левому краю и всё
+     центрированное внутри уезжает влево от центра и от футера. */
+  margin-inline: auto;
+  padding: 24px 16px;
+}
+
+.footer {
+  padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.navList {
+  display: grid;
+  gap: 6px;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: var(--color-muted);
+  font-size: 16px;
+  line-height: 24px;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.navLink:hover {
+  background-color: var(--color-accent-tint);
+  color: var(--color-accent-text);
+}
+
+.navLink svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.navLinkActive {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.navLinkActive:hover {
+  background-color: var(--color-primary-hover);
+  color: #ffffff;
+}
+
+@media (min-width: 1024px) {
+  .shell {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    padding: 20px 16px;
+    background-color: var(--color-surface);
+    border-right: 1px solid var(--color-line);
+  }
+
+  .menu,
+  .headerBrand {
+    display: none;
+  }
+
+  .header {
+    padding: 12px 24px;
+  }
+
+  .content {
+    padding: 40px 56px 24px;
+  }
+}

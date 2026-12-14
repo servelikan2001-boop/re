@@ -1,0 +1,98 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease,
+    transform 120ms ease;
+}
+
+.button:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.button:active {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-card);
+}
+
+.primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.secondary {
+  background-color: var(--color-accent-tint);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.secondary:hover {
+  background-color: color-mix(in srgb, var(--color-primary) 14%, #ffffff);
+  border-color: var(--color-primary-hover);
+  color: var(--color-primary-hover);
+}
+
+.ghost {
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.ghost:hover {
+  background-color: var(--color-accent-tint);
+}
+
+.neutral {
+  background-color: var(--color-surface);
+  border-color: var(--color-line);
+  color: var(--color-muted);
+}
+
+.neutral:hover {
+  border-color: var(--color-muted);
+  color: var(--color-ink);
+}
+
+.warning {
+  background-color: var(--color-surface);
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.warning:hover {
+  background-color: color-mix(in srgb, var(--color-warning) 10%, var(--color-surface));
+}
+
+.danger {
+  background-color: var(--color-surface);
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.danger:hover {
+  background-color: color-mix(in srgb, var(--color-error) 10%, var(--color-surface));
+}
+
+.md {
+  padding: 10px 18px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.lg {
+  padding: 11px 22px;
+}

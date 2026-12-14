@@ -1,0 +1,552 @@
+.page {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding-inline: 16px;
+   --slot-h: 76px;
+  --head-h: 40px;
+  --head-gap: 12px;
+  --time-col: 60px;
+  --time-gap: 0px;
+  --day-col: 135px;
+}
+.radio {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Панель управления ── */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  min-width: 0;
+}
+
+.modes {
+  display: flex;
+  gap: 10px;
+  flex: 0 0 100%;
+}
+
+.mode {
+  position: relative;
+}
+
+.modePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 18px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.modePill:hover {
+  color: var(--color-ink);
+  box-shadow: var(--shadow-card);
+}
+
+.mode input:checked + .modePill {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.mode input:focus-visible + .modePill {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.period {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+}
+
+.period:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.periodWeek,
+.periodDay {
+  display: none;
+  align-items: center;
+  gap: 2px;
+}
+
+.periodDefault {
+  display: flex;
+}
+
+.periodText {
+  padding-inline: 4px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.datePart {
+  display: none;
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.step:hover {
+  background-color: var(--color-accent-tint);
+  color: var(--color-primary);
+}
+
+.step svg {
+  width: 16px;
+  height: 16px;
+}
+
+.dropdown {
+  position: relative;
+  min-width: 0;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+  transition:
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.chip::-webkit-details-marker {
+  display: none;
+}
+
+.chip:hover {
+  color: var(--color-ink);
+  box-shadow: var(--shadow-card);
+}
+
+.chip svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-primary);
+}
+
+.dropPanel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  min-width: 100%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  max-height: 340px;
+  overflow-y: auto;
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: 10px;
+  box-shadow: var(--shadow-hover);
+}
+
+.option {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.optionBody {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.option:hover .optionBody {
+  background-color: var(--color-accent-tint);
+  color: var(--color-ink);
+}
+
+.option input:checked + .optionBody {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.option input:focus-visible + .optionBody {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+}
+
+.swatchAll {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: conic-gradient(
+    var(--subject-algebra) 0turn 0.14turn,
+    var(--subject-literature) 0.14turn 0.28turn,
+    var(--subject-physics) 0.28turn 0.42turn,
+    var(--subject-english) 0.42turn 0.57turn,
+    var(--subject-history) 0.57turn 0.71turn,
+    var(--subject-informatics) 0.71turn 0.85turn,
+    var(--subject-pe) 0.85turn 1turn
+  );
+  border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+}
+
+/* ── Таблица ── */
+.table {
+  display: grid;
+  grid-template-columns: var(--time-col) minmax(0, 1fr);
+  gap: var(--time-gap);
+  margin-top: 20px;
+  min-width: 0;
+}
+
+.times {
+  display: flex;
+  flex-direction: column;
+}
+
+.timesHead {
+  flex: none;
+  height: calc(var(--head-h) + var(--head-gap) + 1px);
+}
+
+.time {
+  flex: none;
+  height: var(--slot-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.scroll {
+  min-width: 0;
+  margin-right: -32px;
+  padding-right: 32px;
+  padding-bottom: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-primary) 45%, #ffffff) transparent;
+}
+
+.scroll:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--color-primary) 45%, #ffffff);
+  border-radius: 999px;
+  border: 0;
+}
+
+.scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-primary);
+}
+
+.track {
+  display: none;
+  min-width: calc(var(--day-col) * 6);
+}
+
+.trackDefault {
+  display: block;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  height: var(--head-h);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.headCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.body {
+  margin-top: var(--head-gap);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  height: var(--slot-h);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.cell {
+  min-width: 0;
+  padding: 14px 16px;
+  border-right: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  transition:
+    opacity 200ms ease,
+    filter 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.cell:last-child {
+  border-right: 0;
+}
+
+.subject {
+  display: block;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-ink);
+}
+
+.room {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-ink);
+}
+
+/* Тона предметов: и ячейки, и метки в фильтре */
+.algebra {
+  background-color: var(--subject-algebra);
+}
+.literature {
+  background-color: var(--subject-literature);
+}
+.physics {
+  background-color: var(--subject-physics);
+}
+.english {
+  background-color: var(--subject-english);
+}
+.history {
+  background-color: var(--subject-history);
+}
+.informatics {
+  background-color: var(--subject-informatics);
+}
+.pe {
+  background-color: var(--subject-pe);
+}
+
+/* Активная неделя (правила ниже перекрывают значение по умолчанию) */
+.page:has(#sch-week-0:checked) .track[data-week="0"],
+.page:has(#sch-week-1:checked) .track[data-week="1"],
+.page:has(#sch-week-2:checked) .track[data-week="2"] {
+  display: block;
+}
+
+.page:has(#sch-week-0:checked) .trackDefault,
+.page:has(#sch-week-2:checked) .trackDefault {
+  display: none;
+}
+
+/* Подпись периода */
+.page:has(#sch-mode-week:checked):has(#sch-week-0:checked) .periodWeek[data-week="0"],
+.page:has(#sch-mode-week:checked):has(#sch-week-1:checked) .periodWeek[data-week="1"],
+.page:has(#sch-mode-week:checked):has(#sch-week-2:checked) .periodWeek[data-week="2"] {
+  display: flex;
+}
+
+.page:has(#sch-mode-day:checked) .periodDefault,
+.page:has(#sch-week-0:checked) .periodDefault,
+.page:has(#sch-week-2:checked) .periodDefault {
+  display: none;
+}
+
+.page:has(#sch-mode-day:checked):has(#sch-day-0:checked) .periodDay[data-day="0"],
+.page:has(#sch-mode-day:checked):has(#sch-day-1:checked) .periodDay[data-day="1"],
+.page:has(#sch-mode-day:checked):has(#sch-day-2:checked) .periodDay[data-day="2"],
+.page:has(#sch-mode-day:checked):has(#sch-day-3:checked) .periodDay[data-day="3"],
+.page:has(#sch-mode-day:checked):has(#sch-day-4:checked) .periodDay[data-day="4"],
+.page:has(#sch-mode-day:checked):has(#sch-day-5:checked) .periodDay[data-day="5"] {
+  display: flex;
+}
+
+.page:has(#sch-week-0:checked) .datePart[data-week="0"],
+.page:has(#sch-week-1:checked) .datePart[data-week="1"],
+.page:has(#sch-week-2:checked) .datePart[data-week="2"] {
+  display: inline;
+}
+
+/* Режим «День»: одна колонка на всю ширину */
+.page:has(#sch-mode-day:checked) .track {
+  min-width: 0;
+}
+
+.page:has(#sch-mode-day:checked) .head,
+.page:has(#sch-mode-day:checked) .row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.page:has(#sch-mode-day:checked):has(#sch-day-0:checked) .col:not([data-day="0"]),
+.page:has(#sch-mode-day:checked):has(#sch-day-1:checked) .col:not([data-day="1"]),
+.page:has(#sch-mode-day:checked):has(#sch-day-2:checked) .col:not([data-day="2"]),
+.page:has(#sch-mode-day:checked):has(#sch-day-3:checked) .col:not([data-day="3"]),
+.page:has(#sch-mode-day:checked):has(#sch-day-4:checked) .col:not([data-day="4"]),
+.page:has(#sch-mode-day:checked):has(#sch-day-5:checked) .col:not([data-day="5"]) {
+  display: none;
+}
+
+/* Фильтр по предмету: остальные уроки приглушаются */
+.page:has(#sch-subject-algebra:checked) .cell[data-subject]:not([data-subject="algebra"]),
+.page:has(#sch-subject-literature:checked) .cell[data-subject]:not([data-subject="literature"]),
+.page:has(#sch-subject-physics:checked) .cell[data-subject]:not([data-subject="physics"]),
+.page:has(#sch-subject-english:checked) .cell[data-subject]:not([data-subject="english"]),
+.page:has(#sch-subject-history:checked) .cell[data-subject]:not([data-subject="history"]),
+.page:has(#sch-subject-informatics:checked) .cell[data-subject]:not([data-subject="informatics"]),
+.page:has(#sch-subject-pe:checked) .cell[data-subject]:not([data-subject="pe"]) {
+  opacity: 0.24;
+  filter: saturate(0.2);
+}
+
+.page:has(#sch-subject-algebra:checked) .cell[data-subject="algebra"],
+.page:has(#sch-subject-literature:checked) .cell[data-subject="literature"],
+.page:has(#sch-subject-physics:checked) .cell[data-subject="physics"],
+.page:has(#sch-subject-english:checked) .cell[data-subject="english"],
+.page:has(#sch-subject-history:checked) .cell[data-subject="history"],
+.page:has(#sch-subject-informatics:checked) .cell[data-subject="informatics"],
+.page:has(#sch-subject-pe:checked) .cell[data-subject="pe"] {
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding-inline: 0;
+    padding-top: 16px;
+    --slot-h: 104px;
+    --head-h: 50px;
+    --head-gap: 16px;
+    --time-col: 76px;
+    --time-gap: 16px;
+    --day-col: 126px;
+  }
+  .toolbar {
+    gap: 12px;
+    padding-left: calc(var(--time-col) + var(--time-gap));
+  }
+  .modes {
+    flex: 0 0 auto;
+  }
+  .modePill {
+    padding: 8px 20px;
+  }
+  .period {
+    padding: 6px 10px;
+  }
+  .periodText {
+    font-size: 14px;
+  }
+  .chip {
+    padding: 8px 16px;
+  }
+  .table {
+    margin-top: 28px;
+  }
+  .scroll {
+    margin-right: 0;
+    padding-right: 0;
+  }
+  .headCell {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .cell {
+    padding: 20px 16px;
+  }
+}

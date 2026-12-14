@@ -1,0 +1,63 @@
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.mark {
+  color: var(--color-primary);
+}
+
+.control {
+  position: relative;
+}
+
+.select {
+  width: 100%;
+  padding: 11px 44px 11px 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-field);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  appearance: none;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.select:hover {
+  border-color: var(--color-primary-hover);
+}
+
+.select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-accent-tint);
+}
+
+.select:focus-visible {
+  outline: none;
+}
+
+.select:invalid {
+  color: var(--color-muted);
+}
+
+.chevron {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  color: var(--color-primary);
+  pointer-events: none;
+}
+
+.chevron svg {
+  width: 18px;
+  height: 18px;
+}
